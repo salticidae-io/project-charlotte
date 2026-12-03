@@ -452,7 +452,8 @@ jobs:
           # rust-cache restores the cargo-afl binary from ~/.cargo/bin but not
           # ~/.cargo/registry/src, where cargo-afl expects the AFL++ sources
           # it builds from. Force the install so cargo re-extracts them.
-          cargo install cargo-afl --locked --force
+          # Keep AFL's version aligned with cargo-test-fuzz's afl dependency.
+          cargo install cargo-afl --version '^0.18' --locked --force
           # The AFL runtime can be restored from the Rust cache; rebuild it so
           # it always matches the current toolchain.
           cargo afl config --build --force
