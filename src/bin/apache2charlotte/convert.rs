@@ -1484,8 +1484,8 @@ fn is_php_mime_type(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::{
-        AppHandlerKind, HandlerKind, Value, VirtualHost, php_extensions, skip_unqualified_apps,
-        yaml_comment,
+        AppHandlerKind, HandlerKind, Value, VirtualHost, convert_index_names, php_extensions,
+        skip_unqualified_apps, yaml_comment,
     };
 
     #[test]
@@ -1573,6 +1573,15 @@ mod tests {
                 .any(|comment| comment.contains("command bin/php-cgi"))
         );
     }
+
+    #[test]
+    fn skips_index_names_with_commas() {
+        let names = ["index.php", "index,html"].map(str::to_owned);
+        let (indexes, skipped) = convert_index_names(&names);
+
+        assert_eq!(indexes, ["index.php"]);
+        assert_eq!(skipped, ["index,html"]);
+    }
 }
 
 fn normalize_server_name(value: &str) -> Option<String> {
@@ -1645,6 +1654,7 @@ fn is_index_name(name: &str) -> bool {
     !name.is_empty()
         && !name.contains('/')
         && !name.contains('\\')
+        && !name.contains(',')
         && name != "."
         && name != ".."
         && !name.eq_ignore_ascii_case("disabled")
