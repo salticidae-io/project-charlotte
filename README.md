@@ -1132,6 +1132,9 @@ workers running as other accounts can execute it; that directory and its
 ancestors must be traversable by those accounts.
 Fuzz target setup, seed tests, and target commands are documented in
 [FUZZING.md](FUZZING.md); the fuzz targets need the default features.
+CI also runs CodeQL static analysis (the `security-extended` queries) on the
+Rust sources and the GitHub Actions workflows; findings appear in the
+repository's code scanning alerts, and packages are only built after it passes.
 
 Run coverage with `cargo tarpaulin` (install it with
 `cargo install cargo-tarpaulin --locked`); reports are written to
