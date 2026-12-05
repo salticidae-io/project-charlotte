@@ -738,6 +738,7 @@ fn is_index_name(name: &str) -> bool {
     !name.is_empty()
         && !name.contains('/')
         && !name.contains('\\')
+        && !name.contains(',')
         && name != "."
         && name != ".."
         && !name.eq_ignore_ascii_case("off")
@@ -810,7 +811,7 @@ fn yaml_string(value: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::convert;
+    use super::{convert, is_index_name};
     use crate::parse::{self, ParseOptions};
     use serde_yaml_ng::Value;
     use std::{
@@ -820,6 +821,12 @@ mod tests {
     };
 
     static NEXT_FILE: AtomicUsize = AtomicUsize::new(0);
+
+    #[test]
+    fn rejects_index_names_with_commas() {
+        assert!(is_index_name("index.php"));
+        assert!(!is_index_name("index,php"));
+    }
 
     #[test]
     fn converts_php_proxy_timeouts_and_multiple_indexes() {

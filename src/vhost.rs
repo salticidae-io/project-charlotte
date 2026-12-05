@@ -3926,6 +3926,12 @@ mod tests {
         )
         .unwrap();
         assert!(validate_index(empty.vhost[0].index.as_deref().unwrap()).is_err());
+
+        let comma = parse_file_config(
+            "vhost:\n  - server_names: [comma.example]\n    root: /srv/comma\n    user: site\n    index: [\"a,b\"]\n",
+        )
+        .unwrap();
+        assert!(validate_index(comma.vhost[0].index.as_deref().unwrap()).is_err());
     }
 
     #[test]
@@ -4713,6 +4719,17 @@ mod tests {
             1,
             String::new(),
         );
+        for index in ["-,no-listing", "index,php", ",", ",,,,"] {
+            worker_args(
+                vec![index.to_owned()],
+                false,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                1,
+                "/srv/site".to_owned(),
+            );
+        }
     }
 }
 

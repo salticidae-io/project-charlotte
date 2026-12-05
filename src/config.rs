@@ -1606,9 +1606,16 @@ pub(crate) fn validate_index_names(names: &[String]) -> Result<(), String> {
         return Err("must contain at least one file name".to_owned());
     }
     if names.iter().any(|name| {
-        name.is_empty() || name.contains('/') || name.contains('\\') || name == "." || name == ".."
+        name.is_empty()
+            || name.contains('/')
+            || name.contains('\\')
+            || name.contains(',')
+            || name == "."
+            || name == ".."
     }) {
-        return Err("entries must be non-empty file names without path separators".to_owned());
+        return Err(
+            "entries must be non-empty file names without path separators or commas".to_owned(),
+        );
     }
     Ok(())
 }
@@ -2004,6 +2011,16 @@ mod tests {
 
         assert!(Config::parse(["--index".to_owned(), "../index.html".to_owned()]).is_err());
         assert!(Config::parse(["--index".to_owned(), "".to_owned()]).is_err());
+    }
+
+    #[test]
+    fn rejects_commas_in_index_names() {
+        for name in ["index,php", ",", "-,no-listing", ",,,,"] {
+            assert!(
+                super::validate_index_names(&[name.to_owned()]).is_err(),
+                "accepted index name {name:?}"
+            );
+        }
     }
 
     #[test]

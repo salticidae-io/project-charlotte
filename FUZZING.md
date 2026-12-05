@@ -7,10 +7,13 @@ HTTP request.
 
 ## Install
 
-Install the Cargo subcommand and AFL integration:
+Install the Cargo subcommand and AFL integration. Keep `cargo-afl` aligned with
+the `afl` version used by `cargo-test-fuzz`; for `cargo-test-fuzz` 8.1.1, use
+`cargo-afl` 0.18:
 
 ```sh
-cargo install cargo-test-fuzz cargo-afl
+cargo install cargo-test-fuzz --version 8.1.1
+cargo install cargo-afl --version '^0.18'
 ```
 
 If `afl-fuzz` cannot load `libpython*.so`, add the matching Python library

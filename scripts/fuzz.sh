@@ -50,11 +50,17 @@ for corpus in "$store"/*; do
     cp -R "$corpus"/. "$target_corpus"/
 done
 
+if ! listing_output=$(cargo test-fuzz --list 2>&1); then
+    printf '%s\n' "$listing_output" >&2
+    echo "failed to list fuzz targets" >&2
+    exit 2
+fi
 mapfile -t targets < <(
-    cargo test-fuzz --list 2>&1 | grep -o '"[a-z0-9_:]*::tests::[a-z0-9_]*"' | tr -d '"'
+    printf '%s\n' "$listing_output" | grep -o '"[a-z0-9_:]*::tests::[a-z0-9_]*"' | tr -d '"'
 )
 if [[ ${#targets[@]} -eq 0 ]]; then
-    echo "no fuzz targets found; is cargo-test-fuzz installed?" >&2
+    printf '%s\n' "$listing_output" >&2
+    echo "no fuzz targets found in cargo test-fuzz --list output" >&2
     exit 2
 fi
 
