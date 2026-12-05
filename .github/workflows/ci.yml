@@ -335,6 +335,39 @@ jobs:
         working-directory: project-charlotte
         run: cargo bench --locked
 
+  sast:
+    name: Static analysis (CodeQL, ${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - rust
+          - actions
+    steps:
+      - name: Check out project-charlotte
+        uses: actions/checkout@v4
+
+      # CodeQL extracts Rust sources without compiling them, so neither the
+      # modsecurity-rs checkout nor system libraries are needed here.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+
+      # Fork pull requests get a read-only token and cannot upload results to
+      # code scanning, so the analysis still runs but the upload is skipped.
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
+          upload: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'always' || 'never' }}
+
   # The one status check to mark as required in the branch protection rule for
   # main. It always runs, and passes only when all validation jobs succeeded,
   # so a failed, cancelled or skipped job blocks the pull request.
@@ -349,6 +382,7 @@ jobs:
       - bench
       - distro-tests
       - fuzz
+      - sast
     runs-on: ubuntu-24.04
     steps:
       - name: Require all validation jobs to succeed
@@ -360,6 +394,7 @@ jobs:
           BENCH_RESULT: ${{ needs.bench.result }}
           DISTRO_TESTS_RESULT: ${{ needs.distro-tests.result }}
           FUZZ_RESULT: ${{ needs.fuzz.result }}
+          SAST_RESULT: ${{ needs.sast.result }}
         run: |
           echo "Tests: $TEST_RESULT"
           echo "Privileged tests: $ROOT_TEST_RESULT"
@@ -368,6 +403,7 @@ jobs:
           echo "Benchmarks: $BENCH_RESULT"
           echo "Distro tests: $DISTRO_TESTS_RESULT"
           echo "Fuzzing: $FUZZ_RESULT"
+          echo "Static analysis: $SAST_RESULT"
           test "$TEST_RESULT" = success
           test "$ROOT_TEST_RESULT" = success
           test "$COVERAGE_RESULT" = success
@@ -375,6 +411,7 @@ jobs:
           test "$BENCH_RESULT" = success
           test "$DISTRO_TESTS_RESULT" = success
           test "$FUZZ_RESULT" = success
+          test "$SAST_RESULT" = success
 
   packages:
     if: github.event_name != 'schedule' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
