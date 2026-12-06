@@ -218,7 +218,7 @@ jobs:
 
       - name: Upload coverage reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: project-charlotte/target/coverage/
@@ -227,7 +227,7 @@ jobs:
 
       - name: Upload coverage artifact
         if: success() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report-rust
           path: project-charlotte/target/coverage/cobertura.xml
@@ -503,7 +503,7 @@ jobs:
 
       - name: Upload fuzz findings, corpus, and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fuzz-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
