@@ -35,12 +35,12 @@ jobs:
             modsecurity-crs
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -81,12 +81,12 @@ jobs:
             modsecurity-crs
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -133,12 +133,12 @@ jobs:
             image: quay.io/centos/centos:stream9
     steps:
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -167,12 +167,12 @@ jobs:
             modsecurity-crs
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -265,12 +265,12 @@ jobs:
             libmodsecurity-dev
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -314,12 +314,12 @@ jobs:
             valgrind
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -349,7 +349,7 @@ jobs:
           - actions
     steps:
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # CodeQL extracts Rust sources without compiling them, so neither the
       # modsecurity-rs checkout nor system libraries are needed here.
@@ -465,12 +465,12 @@ jobs:
             python3-dev
 
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
