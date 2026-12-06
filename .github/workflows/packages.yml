@@ -38,12 +38,12 @@ jobs:
             features: acme, http3, proxy
     steps:
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
@@ -98,12 +98,12 @@ jobs:
             features: acme, http3, proxy
     steps:
       - name: Check out project-charlotte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: project-charlotte
 
       - name: Check out modsecurity-rs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: fzylogic/modsecurity-rs
           token: ${{ secrets.MODSECURITY_RS_TOKEN || github.token }}
