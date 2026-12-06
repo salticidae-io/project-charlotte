@@ -71,7 +71,7 @@ jobs:
             grep -Fx "Compiled features: ${{ matrix.variant.features }}"
 
       - name: Upload Debian package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.variant.package }}-${{ matrix.distro.codename }}-deb
           path: project-charlotte/target/debian/*.deb
@@ -137,7 +137,7 @@ jobs:
             grep -Fx "Compiled features: ${{ matrix.variant.features }}"
 
       - name: Upload RPM package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.variant.package }}-stream9-rpm
           path: project-charlotte/target/generate-rpm/*.rpm
