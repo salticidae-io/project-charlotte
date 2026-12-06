@@ -188,8 +188,16 @@ async fn hosted_worker_uses_the_configured_users_supplementary_groups() {
         .unwrap();
     let mut response = Vec::new();
     stream.read_to_end(&mut response).await.unwrap();
-    assert!(response.starts_with(b"HTTP/1.1 200"), "{response:?}");
-    assert!(response.ends_with(b"worker response"), "{response:?}");
+    assert!(
+        response.starts_with(b"HTTP/1.1 200"),
+        "unexpected response length: {}",
+        response.len()
+    );
+    assert!(
+        response.ends_with(b"worker response"),
+        "unexpected response length: {}",
+        response.len()
+    );
 
     let deadline = Instant::now() + Duration::from_secs(5);
     let worker_pid = loop {
@@ -287,10 +295,15 @@ async fn hosted_worker_joins_its_configured_cgroup_before_exec() {
         .unwrap();
     let mut response = Vec::new();
     stream.read_to_end(&mut response).await.unwrap();
-    assert!(response.starts_with(b"HTTP/1.1 200"), "{response:?}");
+    assert!(
+        response.starts_with(b"HTTP/1.1 200"),
+        "unexpected response length: {}",
+        response.len()
+    );
     assert!(
         response.ends_with(b"cgroup worker response"),
-        "{response:?}"
+        "unexpected response length: {}",
+        response.len()
     );
 
     let deadline = Instant::now() + Duration::from_secs(5);

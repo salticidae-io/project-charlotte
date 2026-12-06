@@ -381,7 +381,11 @@ async fn root_helper_opens_vhost_logs_after_master_drops_privileges() {
     }
 
     let response = get(address, "/noisy.cgi", "logs.example.test").await;
-    assert!(response.starts_with(b"HTTP/1.1 200"), "{response:?}");
+    assert!(
+        response.starts_with(b"HTTP/1.1 200"),
+        "unexpected response length: {}",
+        response.len()
+    );
     let access = wait_for_line(&vhost_log, "noisy.cgi").await;
     assert!(
         access.contains("logs.example.test 200 /noisy.cgi"),

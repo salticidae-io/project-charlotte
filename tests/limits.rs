@@ -91,7 +91,7 @@ async fn assert_client_is_closed(address: SocketAddr, initial_bytes: Option<&[u8
         .await
         .expect("connection remained open beyond the timeout")
         .unwrap();
-    assert_eq!(count, 0, "server sent unexpected bytes: {byte:?}");
+    assert_eq!(count, 0, "server sent unexpected byte: {}", byte[0]);
     assert!(started.elapsed() >= Duration::from_millis(700));
 }
 
@@ -166,5 +166,9 @@ async fn max_connections_waits_for_an_existing_connection_to_close() {
         .await
         .expect("queued connection was not served after the first closed")
         .unwrap();
-    assert!(response.starts_with(b"HTTP/1.1 "), "{response:?}");
+    assert!(
+        response.starts_with(b"HTTP/1.1 "),
+        "unexpected response length: {}",
+        response.len()
+    );
 }

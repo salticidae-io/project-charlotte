@@ -54,7 +54,7 @@ jobs:
         run: bash scripts/ci-distro.sh deps
 
       - name: Install stable Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Install cargo-deb
         run: cargo install cargo-deb --locked
@@ -114,7 +114,7 @@ jobs:
         run: bash scripts/ci-distro.sh deps
 
       - name: Install stable Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Install cargo-generate-rpm
         run: cargo install cargo-generate-rpm --locked
